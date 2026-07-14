@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../services/SupplierService.php';
 
-$user = Auth::requireRole(['admin', 'manager']);
+$user = Auth::requireRole(['admin', 'manager', 'sales']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify();
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (RuntimeException $e) {
         flash('error', $e->getMessage());
     }
-    redirect('/pages/suppliers.php' . (!empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : ''));
+    redirect(url('/pages/suppliers.php') . (!empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : ''));
 }
 
 $filters = ['search' => trim($_GET['search'] ?? '')];
@@ -62,7 +62,7 @@ require __DIR__ . '/../includes/layout_top.php';
           <td class="<?= (float) $s['outstanding_balance'] > 0 ? 'text-red-600 font-semibold' : '' ?>"><?= e(format_currency($s['outstanding_balance'], $currency)) ?></td>
           <td>
             <div class="flex items-center gap-1 justify-end">
-              <a title="Purchase history" href="/pages/supplier_view.php?id=<?= (int) $s['id'] ?>" class="p-1.5 rounded hover:bg-gray-100 inline-flex"><?= icon('eye', 'w-4 h-4') ?></a>
+              <a title="Purchase history" href="<?= url('/pages/supplier_view.php') ?>?id=<?= (int) $s['id'] ?>" class="p-1.5 rounded hover:bg-gray-100 inline-flex"><?= icon('eye', 'w-4 h-4') ?></a>
               <button type="button" title="Edit" data-modal-open="modal-edit-supplier-<?= (int) $s['id'] ?>" class="p-1.5 rounded hover:bg-gray-100"><?= icon('edit', 'w-4 h-4') ?></button>
               <form method="post" onsubmit="return confirm('Delete &quot;<?= e(addslashes($s['name'])) ?>&quot;?');">
                 <?= csrf_field() ?>

@@ -11,7 +11,7 @@ if (($_GET['action'] ?? '') === 'backup-export') {
         BackupService::export();
     } catch (RuntimeException $e) {
         flash('error', $e->getMessage());
-        redirect('/pages/settings.php');
+        redirect(url('/pages/settings.php'));
     }
 }
 
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (RuntimeException $e) {
         flash('error', $e->getMessage());
     }
-    redirect('/pages/settings.php');
+    redirect(url('/pages/settings.php'));
 }
 
 $settings = SettingsService::get();
@@ -76,7 +76,7 @@ require __DIR__ . '/../includes/layout_top.php';
       <div class="sm:col-span-2">
         <label class="block text-sm font-medium mb-1">Logo</label>
         <?php if (!empty($settings['logo_path'])): ?>
-          <img src="<?= e($settings['logo_path']) ?>" class="h-12 mb-2 border rounded">
+          <img src="<?= e(url($settings['logo_path'])) ?>" class="h-12 mb-2 border rounded">
         <?php endif; ?>
         <input type="file" name="logo" accept="image/jpeg,image/png,image/webp,image/svg+xml" class="w-full text-sm">
       </div>
@@ -138,7 +138,7 @@ require __DIR__ . '/../includes/layout_top.php';
 <div class="bg-white border rounded-xl p-4 max-w-3xl mt-6">
   <div class="font-medium mb-3 text-red-700">Backup & Restore</div>
   <div class="flex flex-wrap items-center gap-3">
-    <a href="/pages/settings.php?action=backup-export" class="flex items-center gap-2 px-4 py-2 border rounded-lg text-sm hover:bg-gray-50">
+    <a href="<?= url('/pages/settings.php') ?>?action=backup-export" class="flex items-center gap-2 px-4 py-2 border rounded-lg text-sm hover:bg-gray-50">
       <?= icon('download', 'w-4 h-4') ?> Download Backup
     </a>
     <form method="post" enctype="multipart/form-data" class="flex items-center gap-2"

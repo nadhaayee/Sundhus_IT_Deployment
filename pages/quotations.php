@@ -39,7 +39,7 @@ require __DIR__ . '/../includes/layout_top.php';
     </div>
     <button type="submit" class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50">Filter</button>
   </form>
-  <a href="/pages/quotation_new.php" class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm">
+  <a href="<?= url('/pages/quotation_new.php') ?>" class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm">
     <?= icon('plus', 'w-4 h-4') ?> New Quotation
   </a>
 </div>
@@ -50,8 +50,8 @@ require __DIR__ . '/../includes/layout_top.php';
     <thead><tr><th>Quotation #</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
     <tbody>
       <?php foreach ($quotations as $q): ?>
-        <tr>
-          <td><a class="text-red-700 hover:underline" href="/pages/quotation_view.php?id=<?= (int) $q['id'] ?>"><?= e($q['quotation_no']) ?></a></td>
+        <tr class="cursor-pointer" onclick="window.location='<?= e(url('/pages/quotation_view.php')) ?>?id=<?= (int) $q['id'] ?>'">
+          <td><a class="text-red-700 hover:underline" href="<?= url('/pages/quotation_view.php') ?>?id=<?= (int) $q['id'] ?>"><?= e($q['quotation_no']) ?></a></td>
           <td><?= e($q['customer_name']) ?></td>
           <td><?= e(format_datetime($q['quote_date'])) ?></td>
           <td><span class="pill <?= $statusPill[$q['status']] ?? 'pill-gray' ?>"><?= e($q['status']) ?></span></td>

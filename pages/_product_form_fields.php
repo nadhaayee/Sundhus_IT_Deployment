@@ -13,23 +13,39 @@ $isEdit = $p !== null;
       <label class="block text-sm font-medium mb-1">Name *</label>
       <input type="text" name="name" required value="<?= e($p['name'] ?? '') ?>" class="w-full px-3 py-2 border rounded-lg">
     </div>
-    <div>
+    <div data-quickadd-group>
       <label class="block text-sm font-medium mb-1">Category</label>
-      <select name="category_id" class="w-full px-3 py-2 border rounded-lg">
-        <option value="">None</option>
-        <?php foreach ($categories as $c): ?>
-          <option value="<?= (int) $c['id'] ?>" <?= (int) ($p['category_id'] ?? 0) === (int) $c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
-        <?php endforeach; ?>
-      </select>
+      <div class="flex gap-1">
+        <select name="category_id" data-quickadd-select class="w-full px-3 py-2 border rounded-lg">
+          <option value="">None</option>
+          <?php foreach ($categories as $c): ?>
+            <option value="<?= (int) $c['id'] ?>" <?= (int) ($p['category_id'] ?? 0) === (int) $c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
+          <?php endforeach; ?>
+        </select>
+        <button type="button" data-quickadd-toggle class="px-2 py-2 border rounded-lg hover:bg-gray-50" title="Add new category"><?= icon('plus', 'w-4 h-4') ?></button>
+      </div>
+      <div data-quickadd-panel data-quickadd-url="<?= e(url('/ajax/quick_add_category.php')) ?>" class="hidden mt-2 flex gap-1">
+        <input type="hidden" data-quickadd-csrf value="<?= e(csrf_token()) ?>">
+        <input type="text" data-quickadd-name placeholder="New category name" class="w-full px-2 py-1.5 border rounded text-sm">
+        <button type="button" data-quickadd-submit class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded text-sm">Add</button>
+      </div>
     </div>
-    <div>
+    <div data-quickadd-group>
       <label class="block text-sm font-medium mb-1">Brand</label>
-      <select name="brand_id" class="w-full px-3 py-2 border rounded-lg">
-        <option value="">None</option>
-        <?php foreach ($brands as $b): ?>
-          <option value="<?= (int) $b['id'] ?>" <?= (int) ($p['brand_id'] ?? 0) === (int) $b['id'] ? 'selected' : '' ?>><?= e($b['name']) ?></option>
-        <?php endforeach; ?>
-      </select>
+      <div class="flex gap-1">
+        <select name="brand_id" data-quickadd-select class="w-full px-3 py-2 border rounded-lg">
+          <option value="">None</option>
+          <?php foreach ($brands as $b): ?>
+            <option value="<?= (int) $b['id'] ?>" <?= (int) ($p['brand_id'] ?? 0) === (int) $b['id'] ? 'selected' : '' ?>><?= e($b['name']) ?></option>
+          <?php endforeach; ?>
+        </select>
+        <button type="button" data-quickadd-toggle class="px-2 py-2 border rounded-lg hover:bg-gray-50" title="Add new brand"><?= icon('plus', 'w-4 h-4') ?></button>
+      </div>
+      <div data-quickadd-panel data-quickadd-url="<?= e(url('/ajax/quick_add_brand.php')) ?>" class="hidden mt-2 flex gap-1">
+        <input type="hidden" data-quickadd-csrf value="<?= e(csrf_token()) ?>">
+        <input type="text" data-quickadd-name placeholder="New brand name" class="w-full px-2 py-1.5 border rounded text-sm">
+        <button type="button" data-quickadd-submit class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded text-sm">Add</button>
+      </div>
     </div>
     <div>
       <label class="block text-sm font-medium mb-1">Model</label>
@@ -61,7 +77,7 @@ $isEdit = $p !== null;
     </div>
     <div>
       <label class="block text-sm font-medium mb-1">Barcode</label>
-      <input type="text" name="barcode" value="<?= e($p['barcode'] ?? '') ?>" placeholder="Auto-generated if blank" class="w-full px-3 py-2 border rounded-lg font-mono text-sm">
+      <input type="text" name="barcode" value="<?= e($p['barcode'] ?? '') ?>" placeholder="Leave blank to generate from the Serial Number above" class="w-full px-3 py-2 border rounded-lg font-mono text-sm">
     </div>
     <div>
       <label class="block text-sm font-medium mb-1">Supplier</label>

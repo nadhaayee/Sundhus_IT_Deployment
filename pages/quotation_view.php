@@ -14,23 +14,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($action === 'update-status') {
             QuotationService::updateStatus($id, $_POST['status'] ?? '');
             flash('success', 'Quotation status updated.');
-            redirect('/pages/quotation_view.php?id=' . $id);
+            redirect(url('/pages/quotation_view.php') . '?id=' . $id);
         } elseif ($action === 'convert') {
             // The quotation view only ever converts as a fully-paid invoice, matching the
             // original UI behaviour (the API itself supports other payment states on convert).
             $result = QuotationService::convert($id, ['payment_status' => 'paid'], $user['id']);
-            redirect('/pages/sale_view.php?id=' . $result['id']);
+            redirect(url('/pages/sale_view.php') . '?id=' . $result['id']);
         }
     } catch (RuntimeException $e) {
         flash('error', $e->getMessage());
-        redirect('/pages/quotation_view.php?id=' . $id);
+        redirect(url('/pages/quotation_view.php') . '?id=' . $id);
     }
 }
 
 $quotation = QuotationService::get($id);
 if (!$quotation) {
     flash('error', 'Quotation not found.');
-    redirect('/pages/quotations.php');
+    redirect(url('/pages/quotations.php'));
 }
 $settings = app_settings();
 $currency = $settings['currency'] ?? 'LKR';
@@ -48,7 +48,7 @@ $exportFilename = $quotation['quotation_no'];
 require __DIR__ . '/../includes/export_toolbar.php';
 ?>
 
-<a href="/pages/quotations.php" class="no-print text-sm text-red-700 hover:underline mb-3 inline-block">&larr; Back to Quotations</a>
+<a href="<?= url('/pages/quotations.php') ?>" class="no-print text-sm text-red-700 hover:underline mb-3 inline-block">&larr; Back to Quotations</a>
 
 <?php if ($quotation['status'] !== 'converted'): ?>
   <div class="no-print mb-4 flex flex-wrap items-center gap-3">
@@ -73,7 +73,7 @@ require __DIR__ . '/../includes/export_toolbar.php';
 <div id="quotation-content" class="bg-white border rounded-xl p-6 max-w-3xl">
   <div class="flex justify-between items-start mb-6 pb-4 border-b">
     <div>
-      <?php if (!empty($settings['logo_path'])): ?><img src="<?= e($settings['logo_path']) ?>" class="h-12 mb-2"><?php endif; ?>
+      <?php if (!empty($settings['logo_path'])): ?><img src="<?= e(url($settings['logo_path'])) ?>" class="h-12 mb-2" crossorigin="anonymous"><?php endif; ?>
       <div class="font-semibold text-lg"><?= e($settings['company_name'] ?? 'Sundhus IT') ?></div>
       <div class="text-sm text-gray-500"><?= e($settings['address'] ?? '') ?></div>
       <div class="text-sm text-gray-500"><?= e($settings['phone'] ?? '') ?></div>

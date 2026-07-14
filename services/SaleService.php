@@ -76,6 +76,9 @@ class SaleService
         if (empty($items)) {
             throw new RuntimeException('At least one product line is required');
         }
+        if (empty($body['customer_id'])) {
+            throw new RuntimeException('A customer is required for a sale. Select an existing customer or add a new one.');
+        }
 
         $discountType = $body['discount_type'] ?? 'fixed';
         $discountValue = (float) ($body['discount_value'] ?? 0);

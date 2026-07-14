@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../services/PurchaseService.php';
 
-Auth::requireRole(['admin', 'manager']);
+Auth::requireRole(['admin', 'manager', 'sales']);
 $id = (int) ($_GET['id'] ?? 0);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -14,13 +14,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (RuntimeException $e) {
         flash('error', $e->getMessage());
     }
-    redirect('/pages/purchase_view.php?id=' . $id);
+    redirect(url('/pages/purchase_view.php') . '?id=' . $id);
 }
 
 $purchase = PurchaseService::get($id);
 if (!$purchase) {
     flash('error', 'Purchase not found.');
-    redirect('/pages/purchases.php');
+    redirect(url('/pages/purchases.php'));
 }
 $settings = app_settings();
 $currency = $settings['currency'] ?? 'LKR';
@@ -34,7 +34,7 @@ $exportFilename = $purchase['purchase_no'];
 require __DIR__ . '/../includes/export_toolbar.php';
 ?>
 
-<a href="/pages/purchases.php" class="no-print text-sm text-red-700 hover:underline mb-3 inline-block">&larr; Back to Purchases</a>
+<a href="<?= url('/pages/purchases.php') ?>" class="no-print text-sm text-red-700 hover:underline mb-3 inline-block">&larr; Back to Purchases</a>
 
 <?php if ($purchase['payment_status'] !== 'paid'): ?>
   <div class="no-print mb-4">
@@ -62,7 +62,7 @@ require __DIR__ . '/../includes/export_toolbar.php';
 <div id="purchase-content" class="bg-white border rounded-xl p-6 max-w-3xl">
   <div class="flex justify-between items-start mb-6 pb-4 border-b">
     <div>
-      <?php if (!empty($settings['logo_path'])): ?><img src="<?= e($settings['logo_path']) ?>" class="h-12 mb-2"><?php endif; ?>
+      <?php if (!empty($settings['logo_path'])): ?><img src="<?= e(url($settings['logo_path'])) ?>" class="h-12 mb-2" crossorigin="anonymous"><?php endif; ?>
       <div class="font-semibold text-lg"><?= e($settings['company_name'] ?? 'Sundhus IT') ?></div>
       <div class="text-sm text-gray-500"><?= e($settings['address'] ?? '') ?></div>
     </div>

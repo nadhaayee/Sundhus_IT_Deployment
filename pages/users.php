@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (RuntimeException $e) {
         flash('error', $e->getMessage());
     }
-    redirect('/pages/users.php');
+    redirect(url('/pages/users.php'));
 }
 
 $users = UserService::list();

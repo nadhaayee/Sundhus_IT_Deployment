@@ -66,6 +66,16 @@ class DashboardService
             "SELECT COUNT(*) FROM sales WHERE payment_status IN ('unpaid','partial')"
         )->fetchColumn();
 
+        // Total Receivable: what customers still owe us (unpaid/partial sales).
+        $totalReceivable = (float) $pdo->query(
+            "SELECT COALESCE(SUM(total - paid_amount),0) FROM sales WHERE payment_status IN ('unpaid','partial')"
+        )->fetchColumn();
+
+        // Total Payable: what we still owe suppliers (unpaid/partial purchases).
+        $totalPayable = (float) $pdo->query(
+            "SELECT COALESCE(SUM(total - paid_amount),0) FROM purchases WHERE payment_status IN ('unpaid','partial')"
+        )->fetchColumn();
+
         $topProducts = $pdo->query(
             "SELECT si.product_name, SUM(si.quantity) AS qty_sold, SUM(si.line_total) AS revenue
              FROM sale_items si
@@ -88,6 +98,8 @@ class DashboardService
             'recent_sales' => $recentSales,
             'revenue_trend' => $trend,
             'unpaid_invoices_count' => $unpaidCount,
+            'total_receivable' => $totalReceivable,
+            'total_payable' => $totalPayable,
             'top_products' => $topProducts,
         ];
     }

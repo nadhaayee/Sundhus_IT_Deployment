@@ -3,13 +3,15 @@
   var results = document.getElementById('global-search-results');
   if (!input || !results) return;
 
+  var BASE = window.APP_BASE || '';
+
   var GROUPS = {
-    products: { label: 'Products', to: function (r) { return '/pages/products.php'; }, text: function (r) { return r.name + ' (' + r.barcode + ')'; } },
-    customers: { label: 'Customers', to: function () { return '/pages/customers.php'; }, text: function (r) { return r.name + (r.phone ? ' — ' + r.phone : ''); } },
-    suppliers: { label: 'Suppliers', to: function () { return '/pages/suppliers.php'; }, text: function (r) { return r.name + (r.phone ? ' — ' + r.phone : ''); } },
-    sales: { label: 'Sales', to: function (r) { return '/pages/sale_view.php?id=' + r.id; }, text: function (r) { return r.invoice_no + ' — ' + r.customer_name; } },
-    quotations: { label: 'Quotations', to: function (r) { return '/pages/quotation_view.php?id=' + r.id; }, text: function (r) { return r.quotation_no + ' — ' + r.customer_name; } },
-    expenses: { label: 'Expenses', to: function (r) { return '/pages/expense_view.php?id=' + r.id; }, text: function (r) { return r.expense_no + ' — ' + (r.description || ''); } },
+    products: { label: 'Products', to: function (r) { return BASE + '/pages/products.php'; }, text: function (r) { return r.name + ' (' + r.barcode + ')'; } },
+    customers: { label: 'Customers', to: function () { return BASE + '/pages/customers.php'; }, text: function (r) { return r.name + (r.phone ? ' — ' + r.phone : ''); } },
+    suppliers: { label: 'Suppliers', to: function () { return BASE + '/pages/suppliers.php'; }, text: function (r) { return r.name + (r.phone ? ' — ' + r.phone : ''); } },
+    sales: { label: 'Sales', to: function (r) { return BASE + '/pages/sale_view.php?id=' + r.id; }, text: function (r) { return r.invoice_no + ' — ' + r.customer_name; } },
+    quotations: { label: 'Quotations', to: function (r) { return BASE + '/pages/quotation_view.php?id=' + r.id; }, text: function (r) { return r.quotation_no + ' — ' + r.customer_name; } },
+    expenses: { label: 'Expenses', to: function (r) { return BASE + '/pages/expense_view.php?id=' + r.id; }, text: function (r) { return r.expense_no + ' — ' + (r.description || ''); } },
   };
 
   var timer = null;
@@ -21,7 +23,7 @@
   });
 
   function runSearch(term) {
-    fetch('/ajax/global_search.php?q=' + encodeURIComponent(term))
+    fetch(BASE + '/ajax/global_search.php?q=' + encodeURIComponent(term))
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var html = '';

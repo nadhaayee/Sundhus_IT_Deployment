@@ -87,7 +87,11 @@ class ProductService
         $pdo = Database::pdo();
         $barcode = trim($body['barcode'] ?? '');
         if ($barcode === '') {
-            $barcode = self::generateBarcode($pdo);
+            // Prefer generating the barcode from the product's own serial number (many laptops
+            // already have one printed on the unit, so the barcode can match it) rather than an
+            // arbitrary random code; only fall back to a random code if no serial was given.
+            $serial = trim($body['serial_number'] ?? '');
+            $barcode = $serial !== '' ? self::barcodeFromSerial($serial) : self::generateBarcode($pdo);
         }
 
         $imagePath = self::handleImageUpload($file);
@@ -214,6 +218,14 @@ class ProductService
         Database::pdo()->prepare(
             'INSERT INTO stock_movements (product_id, change_qty, reason, reference, created_by) VALUES (?,?,?,?,?)'
         )->execute([$productId, $changeQty, $reason, $reference, $userId]);
+    }
+
+    // Derives a barcode value from a product's serial number (uppercased, non-alphanumeric
+    // characters stripped) so the printed/scanned barcode matches what's on the physical unit.
+    private static function barcodeFromSerial(string $serial): string
+    {
+        $clean = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $serial));
+        return $clean !== '' ? $clean : $serial;
     }
 
     private static function generateBarcode(PDO $pdo): string

@@ -34,7 +34,7 @@ require __DIR__ . '/../includes/layout_top.php';
     </div>
     <button type="submit" class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50">Filter</button>
   </form>
-  <a href="/pages/sale_new.php" class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm">
+  <a href="<?= url('/pages/sale_new.php') ?>" class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm">
     <?= icon('plus', 'w-4 h-4') ?> New Sale
   </a>
 </div>
@@ -46,8 +46,8 @@ require __DIR__ . '/../includes/layout_top.php';
     <tbody>
       <?php foreach ($sales as $s): ?>
         <?php $pillClass = ['paid' => 'pill-green', 'partial' => 'pill-amber', 'unpaid' => 'pill-red'][$s['payment_status']] ?? 'pill-gray'; ?>
-        <tr class="cursor-pointer" onclick="window.location='/pages/sale_view.php?id=<?= (int) $s['id'] ?>'">
-          <td><a class="text-red-700 hover:underline" href="/pages/sale_view.php?id=<?= (int) $s['id'] ?>"><?= e($s['invoice_no']) ?></a></td>
+        <tr class="cursor-pointer" onclick="window.location='<?= e(url('/pages/sale_view.php')) ?>?id=<?= (int) $s['id'] ?>'">
+          <td><a class="text-red-700 hover:underline" href="<?= url('/pages/sale_view.php') ?>?id=<?= (int) $s['id'] ?>"><?= e($s['invoice_no']) ?></a></td>
           <td><?= e($s['customer_name']) ?></td>
           <td><?= e($s['salesperson_name'] ?: '-') ?></td>
           <td><?= e(format_datetime($s['sale_date'])) ?></td>

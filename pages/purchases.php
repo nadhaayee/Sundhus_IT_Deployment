@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../services/PurchaseService.php';
 
-Auth::requireRole(['admin', 'manager']);
+Auth::requireRole(['admin', 'manager', 'sales']);
 
 $filters = [
     'search' => trim($_GET['search'] ?? ''),
@@ -34,7 +34,7 @@ require __DIR__ . '/../includes/layout_top.php';
     </div>
     <button type="submit" class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50">Filter</button>
   </form>
-  <a href="/pages/purchase_new.php" class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm">
+  <a href="<?= url('/pages/purchase_new.php') ?>" class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm">
     <?= icon('plus', 'w-4 h-4') ?> New Purchase
   </a>
 </div>
@@ -46,8 +46,8 @@ require __DIR__ . '/../includes/layout_top.php';
     <tbody>
       <?php foreach ($purchases as $p): ?>
         <?php $pillClass = ['paid' => 'pill-green', 'partial' => 'pill-amber', 'unpaid' => 'pill-red'][$p['payment_status']] ?? 'pill-gray'; ?>
-        <tr>
-          <td><a class="text-red-700 hover:underline" href="/pages/purchase_view.php?id=<?= (int) $p['id'] ?>"><?= e($p['purchase_no']) ?></a></td>
+        <tr class="cursor-pointer" onclick="window.location='<?= e(url('/pages/purchase_view.php')) ?>?id=<?= (int) $p['id'] ?>'">
+          <td><a class="text-red-700 hover:underline" href="<?= url('/pages/purchase_view.php') ?>?id=<?= (int) $p['id'] ?>"><?= e($p['purchase_no']) ?></a></td>
           <td><?= e($p['supplier_name'] ?: '-') ?></td>
           <td><?= e(format_datetime($p['purchase_date'])) ?></td>
           <td><span class="pill <?= $pillClass ?>"><?= e($p['payment_status']) ?></span></td>

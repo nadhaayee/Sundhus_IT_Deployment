@@ -19,7 +19,7 @@ function csrf_verify(): void
     $token = $_POST['csrf_token'] ?? '';
     if (!hash_equals(csrf_token(), $token)) {
         flash('error', 'Your session expired, please try again.');
-        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? '/pages/dashboard.php'));
+        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('/pages/dashboard.php')));
         exit;
     }
 }

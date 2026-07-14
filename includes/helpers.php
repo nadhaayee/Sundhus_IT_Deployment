@@ -34,6 +34,13 @@ function redirect(string $url): void
     exit;
 }
 
+// Prefixes an app-relative path (e.g. '/pages/dashboard.php') with BASE_URL so links/redirects
+// work whether the app sits at the domain root or in a subfolder.
+function url(string $path): string
+{
+    return BASE_URL . $path;
+}
+
 function flash(string $type, string $message): void
 {
     $_SESSION['flash'][] = ['type' => $type, 'message' => $message];

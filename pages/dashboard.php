@@ -32,6 +32,19 @@ require __DIR__ . '/../includes/layout_top.php';
   </div>
 </div>
 
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+  <div class="bg-white border rounded-xl p-4">
+    <div class="text-xs text-gray-500 mb-1">Total Receivable</div>
+    <div class="text-xl font-semibold text-green-700"><?= e(format_currency($data['total_receivable'], $currency)) ?></div>
+    <div class="text-xs text-gray-400 mt-1">Owed to you by customers (unpaid/partial invoices)</div>
+  </div>
+  <div class="bg-white border rounded-xl p-4">
+    <div class="text-xs text-gray-500 mb-1">Total Payable</div>
+    <div class="text-xl font-semibold text-red-700"><?= e(format_currency($data['total_payable'], $currency)) ?></div>
+    <div class="text-xs text-gray-400 mt-1">Owed by you to suppliers (unpaid/partial purchases)</div>
+  </div>
+</div>
+
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
   <div class="lg:col-span-2 bg-white border rounded-xl p-4">
     <div class="font-medium mb-3">Revenue Trend (last 14 days)</div>
@@ -64,7 +77,7 @@ require __DIR__ . '/../includes/layout_top.php';
         <?php foreach ($data['recent_sales'] as $s): ?>
           <?php $pillClass = ['paid' => 'pill-green', 'partial' => 'pill-amber', 'unpaid' => 'pill-red'][$s['payment_status']] ?? 'pill-gray'; ?>
           <tr>
-            <td><a class="text-red-700 hover:underline" href="/pages/sale_view.php?id=<?= (int) $s['id'] ?>"><?= e($s['invoice_no']) ?></a></td>
+            <td><a class="text-red-700 hover:underline" href="<?= url('/pages/sale_view.php') ?>?id=<?= (int) $s['id'] ?>"><?= e($s['invoice_no']) ?></a></td>
             <td><?= e($s['customer_name']) ?></td>
             <td><?= e(format_datetime($s['sale_date'])) ?></td>
             <td><span class="pill <?= $pillClass ?>"><?= e($s['payment_status']) ?></span></td>

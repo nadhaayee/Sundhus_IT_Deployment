@@ -15,13 +15,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (RuntimeException $e) {
         flash('error', $e->getMessage());
     }
-    redirect('/pages/sale_view.php?id=' . $id);
+    redirect(url('/pages/sale_view.php') . '?id=' . $id);
 }
 
 $sale = SaleService::get($id);
 if (!$sale) {
     flash('error', 'Sale not found.');
-    redirect('/pages/sales.php');
+    redirect(url('/pages/sales.php'));
 }
 $settings = app_settings();
 $currency = $settings['currency'] ?? 'LKR';
@@ -35,7 +35,7 @@ $exportFilename = $sale['invoice_no'];
 require __DIR__ . '/../includes/export_toolbar.php';
 ?>
 
-<a href="/pages/sales.php" class="no-print text-sm text-red-700 hover:underline mb-3 inline-block">&larr; Back to Sales</a>
+<a href="<?= url('/pages/sales.php') ?>" class="no-print text-sm text-red-700 hover:underline mb-3 inline-block">&larr; Back to Sales</a>
 
 <?php if ($sale['payment_status'] !== 'paid'): ?>
   <div class="no-print mb-4">
@@ -63,7 +63,7 @@ require __DIR__ . '/../includes/export_toolbar.php';
 <div id="invoice-content" class="bg-white border rounded-xl p-6 max-w-3xl">
   <div class="flex justify-between items-start mb-6 pb-4 border-b">
     <div>
-      <?php if (!empty($settings['logo_path'])): ?><img src="<?= e($settings['logo_path']) ?>" class="h-12 mb-2"><?php endif; ?>
+      <?php if (!empty($settings['logo_path'])): ?><img src="<?= e(url($settings['logo_path'])) ?>" class="h-12 mb-2" crossorigin="anonymous"><?php endif; ?>
       <div class="font-semibold text-lg"><?= e($settings['company_name'] ?? 'Sundhus IT') ?></div>
       <div class="text-sm text-gray-500"><?= e($settings['address'] ?? '') ?></div>
       <div class="text-sm text-gray-500"><?= e($settings['phone'] ?? '') ?> <?= !empty($settings['phone2']) ? '/ ' . e($settings['phone2']) : '' ?></div>

@@ -103,22 +103,31 @@
       if (!container.contains(e.target)) results.classList.add('hidden');
     });
 
-    // Quick "add new customer" inline form (customer picker only).
+    // Quick "add new customer/product" inline widget (customer and product pickers). This is
+    // deliberately a plain <div>, not a nested <form> — a <form> inside the page's outer
+    // invoice/quotation/purchase <form> is invalid HTML, and browsers drop the inner tag,
+    // leaving its submit button to submit the outer form instead. We POST via fetch and read
+    // fields manually instead.
     var quickAddToggle = container.querySelector('[data-picker-quickadd-toggle]');
     var quickAddForm = container.querySelector('[data-picker-quickadd-form]');
     if (quickAddToggle && quickAddForm) {
+      var quickAddSubmit = quickAddForm.querySelector('[data-picker-quickadd-submit]');
       quickAddToggle.addEventListener('click', function () {
         quickAddForm.classList.toggle('hidden');
       });
-      quickAddForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var formData = new FormData(quickAddForm);
-        fetch(quickAddForm.getAttribute('action'), { method: 'POST', body: formData })
+      quickAddSubmit.addEventListener('click', function () {
+        var nameInput = quickAddForm.querySelector('[name="name"]');
+        if (!nameInput.value.trim()) { nameInput.focus(); return; }
+        var formData = new FormData();
+        quickAddForm.querySelectorAll('[name]').forEach(function (field) {
+          formData.append(field.name, field.value);
+        });
+        fetch(quickAddForm.getAttribute('data-action'), { method: 'POST', body: formData })
           .then(function (r) { return r.json(); })
           .then(function (row) {
             if (row.error) { alert(row.error); return; }
             select(row);
-            quickAddForm.reset();
+            quickAddForm.querySelectorAll('input[type="text"], input[type="number"]').forEach(function (field) { field.value = ''; });
             quickAddForm.classList.add('hidden');
           });
       });

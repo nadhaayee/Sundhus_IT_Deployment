@@ -6,11 +6,11 @@ $navItems = [
     ['href' => '/pages/dashboard.php', 'label' => 'Dashboard', 'icon' => 'dashboard', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/sales.php', 'label' => 'Sales', 'icon' => 'sales', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/quotations.php', 'label' => 'Quotations', 'icon' => 'quotation', 'roles' => ['admin', 'manager', 'sales']],
-    ['href' => '/pages/purchases.php', 'label' => 'Purchases', 'icon' => 'purchases', 'roles' => ['admin', 'manager']],
-    ['href' => '/pages/expenses.php', 'label' => 'Expenses', 'icon' => 'expenses', 'roles' => ['admin', 'manager']],
+    ['href' => '/pages/purchases.php', 'label' => 'Purchases', 'icon' => 'purchases', 'roles' => ['admin', 'manager', 'sales']],
+    ['href' => '/pages/expenses.php', 'label' => 'Expenses', 'icon' => 'expenses', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/products.php', 'label' => 'Products & Inventory', 'icon' => 'products', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/customers.php', 'label' => 'Customers', 'icon' => 'customers', 'roles' => ['admin', 'manager', 'sales']],
-    ['href' => '/pages/suppliers.php', 'label' => 'Suppliers', 'icon' => 'suppliers', 'roles' => ['admin', 'manager']],
+    ['href' => '/pages/suppliers.php', 'label' => 'Suppliers', 'icon' => 'suppliers', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/reports.php', 'label' => 'Reports', 'icon' => 'reports', 'roles' => ['admin', 'manager']],
     ['href' => '/pages/users.php', 'label' => 'User Management', 'icon' => 'users', 'roles' => ['admin']],
     ['href' => '/pages/settings.php', 'label' => 'Settings', 'icon' => 'settings', 'roles' => ['admin']],
@@ -25,7 +25,8 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 <title><?= e($pageTitle ?? 'Sundhus IT') ?> · Sundhus IT</title>
 <script>tailwind = { config: { theme: { extend: {} } } }</script>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="<?= url('/assets/css/style.css') ?>">
+<script>window.APP_BASE = <?= json_encode(BASE_URL) ?>;</script>
 </head>
 <body class="bg-gray-50 text-gray-900">
 <div class="flex h-screen overflow-hidden">
@@ -42,15 +43,15 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
     <nav class="flex-1 overflow-y-auto py-2">
       <?php foreach ($navItems as $item): ?>
         <?php if (!in_array($currentUser['role'], $item['roles'], true)) continue; ?>
-        <?php $active = str_starts_with((string) $currentPath, $item['href']); ?>
-        <a href="<?= e($item['href']) ?>" class="flex items-center gap-3 px-4 py-2.5 text-sm <?= $active ? 'bg-red-800 text-white' : 'text-red-100 hover:bg-red-800/60' ?>">
+        <?php $active = str_starts_with((string) $currentPath, url($item['href'])); ?>
+        <a href="<?= e(url($item['href'])) ?>" class="flex items-center gap-3 px-4 py-2.5 text-sm <?= $active ? 'bg-red-800 text-white' : 'text-red-100 hover:bg-red-800/60' ?>">
           <?= icon($item['icon'], 'w-4 h-4 shrink-0') ?>
           <span><?= e($item['label']) ?></span>
         </a>
       <?php endforeach; ?>
     </nav>
     <div class="p-3 border-t border-red-800/60">
-      <form action="/logout.php" method="post">
+      <form action="<?= e(url('/logout.php')) ?>" method="post">
         <?= csrf_field() ?>
         <button type="submit" class="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-100 hover:bg-red-800/60 rounded">
           <?= icon('logout', 'w-4 h-4') ?> Log out

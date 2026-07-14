@@ -3,7 +3,7 @@
 require_once __DIR__ . '/includes/bootstrap.php';
 
 if (Auth::user()) {
-    redirect('/pages/dashboard.php');
+    redirect(url('/pages/dashboard.php'));
 }
 
 $error = null;
@@ -20,16 +20,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$user) {
             $error = 'Invalid email or password.';
         } else {
-            $redirect = $_POST['redirect'] ?? '/pages/dashboard.php';
+            $redirect = $_POST['redirect'] ?? url('/pages/dashboard.php');
             if (!str_starts_with($redirect, '/') || str_starts_with($redirect, '//')) {
-                $redirect = '/pages/dashboard.php';
+                $redirect = url('/pages/dashboard.php');
             }
             redirect($redirect);
         }
     }
 }
 
-$redirectTarget = $_GET['redirect'] ?? '/pages/dashboard.php';
+$redirectTarget = $_GET['redirect'] ?? url('/pages/dashboard.php');
 ?>
 <!doctype html>
 <html lang="en">

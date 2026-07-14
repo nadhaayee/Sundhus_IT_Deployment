@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (RuntimeException $e) {
         flash('error', $e->getMessage());
     }
-    redirect('/pages/products.php' . (!empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : ''));
+    redirect(url('/pages/products.php') . (!empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : ''));
 }
 
 $filters = [
@@ -98,7 +98,7 @@ require __DIR__ . '/../includes/scanner_modal.php';
         <tr>
           <td>
             <?php if ($p['image_path']): ?>
-              <img src="<?= e($p['image_path']) ?>" class="w-10 h-10 rounded object-cover border">
+              <img src="<?= e(url($p['image_path'])) ?>" class="w-10 h-10 rounded object-cover border">
             <?php else: ?>
               <div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center text-gray-400"><?= icon('products', 'w-4 h-4') ?></div>
             <?php endif; ?>
@@ -196,6 +196,6 @@ require __DIR__ . '/../includes/scanner_modal.php';
 <?php endif; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-<script src="/assets/js/barcode.js"></script>
+<script src="<?= e(url('/assets/js/barcode.js')) ?>"></script>
 
-<?php require __DIR__ . '/../includes/layout_bottom.php'; ?>
+<?php $extraScripts = ['/assets/js/catalog_quickadd.js']; require __DIR__ . '/../includes/layout_bottom.php'; ?>

@@ -4,21 +4,23 @@
   var dropdown = document.getElementById('notif-dropdown');
   if (!btn || !dropdown) return;
 
+  var BASE = window.APP_BASE || '';
+
   var SECTIONS = [
-    { key: 'low_stock', title: 'Low Stock', empty: 'All products are sufficiently stocked.', link: '/pages/products.php',
+    { key: 'low_stock', title: 'Low Stock', empty: 'All products are sufficiently stocked.', link: BASE + '/pages/products.php',
       text: function (r) { return r.name + ' — ' + r.stock_qty + '/' + r.min_stock_qty; } },
-    { key: 'unpaid_invoices', title: 'Unpaid Invoices', empty: 'No unpaid invoices.', link: '/pages/sales.php',
+    { key: 'unpaid_invoices', title: 'Unpaid Invoices', empty: 'No unpaid invoices.', link: BASE + '/pages/sales.php',
       text: function (r) { return r.invoice_no + ' — ' + r.customer_name; } },
-    { key: 'overdue_quotations', title: 'Overdue Quotations', empty: 'No overdue quotations.', link: '/pages/quotations.php',
+    { key: 'overdue_quotations', title: 'Overdue Quotations', empty: 'No overdue quotations.', link: BASE + '/pages/quotations.php',
       text: function (r) { return r.quotation_no + ' — ' + r.customer_name; } },
-    { key: 'warranty_expiring', title: 'Warranty Expiring Soon', empty: 'No warranties expiring soon.', link: '/pages/sales.php',
+    { key: 'warranty_expiring', title: 'Warranty Expiring Soon', empty: 'No warranties expiring soon.', link: BASE + '/pages/sales.php',
       text: function (r) { return r.product_name + ' (' + r.invoice_no + ')'; } },
   ];
 
   var lastData = null;
 
   function load() {
-    fetch('/ajax/notifications.php').then(function (r) { return r.json(); }).then(function (data) {
+    fetch(BASE + '/ajax/notifications.php').then(function (r) { return r.json(); }).then(function (data) {
       lastData = data;
       if (data.total_count > 0) {
         badge.textContent = data.total_count > 9 ? '9+' : data.total_count;

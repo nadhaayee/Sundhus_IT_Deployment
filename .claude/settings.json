@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -r \"echo password_hash\\('TempPass123!', PASSWORD_DEFAULT\\);\")",
+      "Bash(/c/xampp/mysql/bin/mysql.exe -u root sundhus_it -e ' *)",
+      "Bash(\"/c/xampp/php/php.exe\" -r \"echo password_hash\\('TempPass123!', PASSWORD_DEFAULT\\);\")",
+      "Bash(/c/xampp/mysql/bin/mysql.exe -u root sundhus_it -e 'UPDATE users SET password_hash='\\\\''__CMDSUB_OUTPUT__'\\\\'' WHERE email='\\\\''qa_verify_temp@example.com'\\\\''; SELECT id, email, status FROM users WHERE email='\\\\''qa_verify_temp@example.com'\\\\'';')",
+      "Bash(curl -s -b cookies3.txt -o dash3.html -w \"HTTP:%{http_code}\\\\n\" \"http://localhost/Sundhus%20IT/pages/dashboard.php\")",
+      "Bash(\"/c/xampp/mysql/bin/mysql.exe\" -u root sundhus_it -e \"DELETE FROM users WHERE email='qa_verify_temp@example.com'; SELECT COUNT\\(*\\) AS remaining FROM users WHERE email='qa_verify_temp@example.com';\")",
+      "Bash(rm -f /tmp/cookies*.txt /tmp/login*.html /tmp/dash*.html)",
+      "Bash(\"/c/xampp/mysql/bin/mysql.exe\" -u root sundhus_it -e \"SELECT id, logo_path FROM settings;\")",
+      "Bash(curl -s -o /dev/null -w \"logo direct \\(old, broken\\) -> %{http_code}\\\\n\" \"http://localhost/uploads/logo/logo_6a5617bc40850.png\")",
+      "Bash(curl -s -o /dev/null -w \"logo with base prefix \\(fixed\\) -> %{http_code}\\\\n\" \"http://localhost/Sundhus%20IT/uploads/logo/logo_6a5617bc40850.png\")",
+      "Bash(cd /tmp)",
+      "Bash(curl -s -v -b cookies4.txt \"http://localhost/Sundhus%20IT/pages/sale_new.php\" -o /dev/null)",
+      "Bash(curl -s -o /dev/null -w \"logo HTTP status: %{http_code}\\\\n\" \"http://localhost/Sundhus%20IT/uploads/logo/logo_6a5617bc40850.png\")",
+      "Bash(\"/c/xampp/mysql/bin/mysql.exe\" -u root sundhus_it -e \"DELETE FROM sales WHERE id=4; DELETE FROM sale_items WHERE sale_id=4; DELETE FROM customers WHERE id IN \\(4\\); DELETE FROM users WHERE email='qa_verify_temp@example.com';\")",
+      "Bash(rm -f /tmp/cookies*.txt /tmp/login*.html /tmp/salenew*.html /tmp/saleview.html /tmp/resp_no_customer.html)",
+      "Bash(curl -s -b cookies6.txt -D - -o suppliers_sales.html \"http://localhost/Sundhus%20IT/pages/suppliers.php\")",
+      "Bash(curl -s -b cookies6.txt \"http://localhost/Sundhus%20IT/pages/sale_new.php\" -o snew2.html)",
+      "Bash(rm -f /tmp/cookies6.txt /tmp/login6.html /tmp/suppliers_sales.html /tmp/products_sales.html /tmp/qnew.html /tmp/snew2.html)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(chromium-cli --help)",
+      "Bash(npm ls *)",
+      "Bash(node -e \"require.resolve\\('playwright'\\)\")",
+      "Bash(node -e \"require.resolve\\('puppeteer'\\)\")",
+      "Read(//c/Program Files \\\\\\(x86\\\\\\)/Microsoft/Edge/Application//**)",
+      "Read(//c/Program Files/Google/Chrome/Application//**)",
+      "Bash(npm install *)",
+      "Bash(node -e \"console.log\\(require.resolve\\('playwright-core'\\)\\)\")",
+      "Bash(node \"C:\\\\Users\\\\NATHHAR\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--xampp-htdocs-Sundhus-IT\\\\02f08b32-7889-4787-94b0-02ded7f31a7c\\\\scratchpad\\\\test_sale.js\")",
+      "Bash(NODE_PATH=\"/c/xampp/htdocs/Sundhus IT/node_modules\" node \"C:\\\\Users\\\\NATHHAR\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--xampp-htdocs-Sundhus-IT\\\\02f08b32-7889-4787-94b0-02ded7f31a7c\\\\scratchpad\\\\test_sale.js\")",
+      "Bash(NODE_PATH=\"/c/xampp/htdocs/Sundhus IT/node_modules\" node \"C:\\\\Users\\\\NATHHAR\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--xampp-htdocs-Sundhus-IT\\\\02f08b32-7889-4787-94b0-02ded7f31a7c\\\\scratchpad\\\\test_quote.js\")",
+      "Bash(\"/c/xampp/mysql/bin/mysql.exe\" -u root sundhus_it -e \"SELECT id,name FROM customers;\")",
+      "Bash(\"/c/xampp/mysql/bin/mysql.exe\" -u root sundhus_it -e \"DELETE FROM users WHERE email='qa_browser_temp@example.com'; SELECT COUNT\\(*\\) AS remaining FROM users WHERE email='qa_browser_temp@example.com';\")"
+    ]
+  }
+}

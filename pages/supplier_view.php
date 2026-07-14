@@ -3,12 +3,12 @@
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../services/SupplierService.php';
 
-Auth::requireRole(['admin', 'manager']);
+Auth::requireRole(['admin', 'manager', 'sales']);
 $id = (int) ($_GET['id'] ?? 0);
 $supplier = SupplierService::get($id);
 if (!$supplier) {
     flash('error', 'Supplier not found.');
-    redirect('/pages/suppliers.php');
+    redirect(url('/pages/suppliers.php'));
 }
 $settings = app_settings();
 $currency = $settings['currency'] ?? 'LKR';
@@ -17,7 +17,7 @@ $pageTitle = 'Supplier — ' . $supplier['name'];
 require __DIR__ . '/../includes/layout_top.php';
 ?>
 
-<a href="/pages/suppliers.php" class="text-sm text-red-700 hover:underline">&larr; Back to Suppliers</a>
+<a href="<?= url('/pages/suppliers.php') ?>" class="text-sm text-red-700 hover:underline">&larr; Back to Suppliers</a>
 
 <div class="bg-white border rounded-xl p-4 mt-3 mb-4">
   <div class="text-lg font-semibold"><?= e($supplier['name']) ?></div>
@@ -34,7 +34,7 @@ require __DIR__ . '/../includes/layout_top.php';
       <?php foreach ($supplier['purchase_history'] as $p): ?>
         <?php $pillClass = ['paid' => 'pill-green', 'partial' => 'pill-amber', 'unpaid' => 'pill-red'][$p['payment_status']] ?? 'pill-gray'; ?>
         <tr>
-          <td><a class="text-red-700 hover:underline" href="/pages/purchase_view.php?id=<?= (int) $p['id'] ?>"><?= e($p['purchase_no']) ?></a></td>
+          <td><a class="text-red-700 hover:underline" href="<?= url('/pages/purchase_view.php') ?>?id=<?= (int) $p['id'] ?>"><?= e($p['purchase_no']) ?></a></td>
           <td><?= e(format_datetime($p['purchase_date'])) ?></td>
           <td><span class="pill <?= $pillClass ?>"><?= e($p['payment_status']) ?></span></td>
           <td><?= e(format_currency($p['total'], $currency)) ?></td>

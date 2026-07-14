@@ -4,10 +4,35 @@ require_once __DIR__ . '/db.php';
 
 class Auth
 {
-    // Returns the logged-in user's session payload ({id,name,email,role}), or null if not logged in.
+    private static ?array $current = null;
+    private static bool $checked = false;
+
+    // Returns the logged-in user ({id,name,email,role}), or null if not logged in. Re-validates
+    // role/status against the DB once per request (cached in $current) so a role change or
+    // deactivation made by an admin takes effect immediately, instead of waiting for the
+    // affected user's existing session to expire.
     public static function user(): ?array
     {
-        return $_SESSION['user'] ?? null;
+        if (self::$checked) {
+            return self::$current;
+        }
+        self::$checked = true;
+
+        if (empty($_SESSION['user']['id'])) {
+            return self::$current = null;
+        }
+
+        $stmt = Database::pdo()->prepare('SELECT id, name, email, role, status FROM users WHERE id = ?');
+        $stmt->execute([$_SESSION['user']['id']]);
+        $row = $stmt->fetch();
+        if (!$row || $row['status'] !== 'active') {
+            self::logout();
+            return self::$current = null;
+        }
+
+        self::$current = ['id' => (int) $row['id'], 'name' => $row['name'], 'email' => $row['email'], 'role' => $row['role']];
+        $_SESSION['user'] = self::$current;
+        return self::$current;
     }
 
     // Requires a logged-in session; redirects to the login page (preserving the current URL) otherwise.
@@ -16,7 +41,7 @@ class Auth
         $user = self::user();
         if (!$user) {
             $redirect = $_SERVER['REQUEST_URI'] ?? '/';
-            header('Location: /login.php?redirect=' . urlencode($redirect));
+            header('Location: ' . url('/login.php') . '?redirect=' . urlencode($redirect));
             exit;
         }
         return $user;
@@ -28,7 +53,7 @@ class Auth
         $user = self::require();
         if (!in_array($user['role'], $roles, true)) {
             flash('error', 'You do not have permission to perform this action.');
-            header('Location: /pages/dashboard.php');
+            header('Location: ' . url('/pages/dashboard.php'));
             exit;
         }
         return $user;

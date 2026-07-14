@@ -1,4 +1,4 @@
 <?php
 
 require_once __DIR__ . '/includes/bootstrap.php';
-redirect(Auth::user() ? '/pages/dashboard.php' : '/login.php');
+redirect(Auth::user() ? url('/pages/dashboard.php') : url('/login.php'));

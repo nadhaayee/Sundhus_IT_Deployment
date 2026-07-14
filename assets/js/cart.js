@@ -7,6 +7,8 @@
 
   var unitField = cart.getAttribute('data-unit-field') || 'unit_price';
   var hasDiscount = cart.getAttribute('data-has-discount') === '1';
+  var showCost = cart.getAttribute('data-show-cost') === '1';
+  var showStock = cart.getAttribute('data-show-stock') === '1';
   var currency = cart.getAttribute('data-currency') || 'LKR';
   var rowsBody = document.getElementById('cart-rows');
   var emptyRow = document.getElementById('cart-empty-row');
@@ -65,6 +67,8 @@
     rowsBody.innerHTML = items.map(function (it, idx) {
       return '<tr>' +
         '<td class="px-3 py-2">' + escapeHtml(it.product_name) + '</td>' +
+        (showCost ? '<td class="px-3 py-2 text-gray-500">' + fmt(it.purchase_price) + '</td>' : '') +
+        (showStock ? '<td class="px-3 py-2 text-gray-500">' + Number(it.stock_qty || 0) + '</td>' : '') +
         '<td class="px-3 py-2"><input type="number" min="1" value="' + it.quantity + '" data-idx="' + idx + '" data-field="quantity" class="w-20 px-2 py-1 border rounded"></td>' +
         '<td class="px-3 py-2"><input type="number" step="0.01" min="0" value="' + it[unitField] + '" data-idx="' + idx + '" data-field="' + unitField + '" class="w-28 px-2 py-1 border rounded"></td>' +
         '<td class="px-3 py-2 text-right">' + fmt(Number(it.quantity) * Number(it[unitField])) + '</td>' +
@@ -85,7 +89,7 @@
     if (existing) {
       existing.quantity = Number(existing.quantity) + 1;
     } else {
-      var item = { product_id: row.id, product_name: row.name, quantity: 1 };
+      var item = { product_id: row.id, product_name: row.name, quantity: 1, purchase_price: row.purchase_price ?? 0, stock_qty: row.stock_qty ?? 0 };
       item[unitField] = unitField === 'unit_cost' ? (row.purchase_price ?? 0) : (row.selling_price ?? 0);
       items.push(item);
     }
@@ -133,7 +137,7 @@
   if (productPickerInput) {
     productPickerInput.addEventListener('barcode:scanned', function (e) {
       var code = e.detail;
-      fetch('/ajax/barcode_lookup.php?barcode=' + encodeURIComponent(code)).then(function (r) {
+      fetch((window.APP_BASE || '') + '/ajax/barcode_lookup.php?barcode=' + encodeURIComponent(code)).then(function (r) {
         return r.json().then(function (data) { return { ok: r.ok, data: data }; });
       }).then(function (res) {
         productPickerInput.value = '';
