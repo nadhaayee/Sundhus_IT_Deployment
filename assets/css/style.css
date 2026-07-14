@@ -59,3 +59,48 @@ table.data-table tbody tr:hover { background: #fafafa; }
   main { padding: 0 !important; overflow: visible !important; }
   body { background: #fff !important; }
 }
+
+/* Barcode sticker sheet (pages/barcode_print.php) — 50mm x 25mm labels, a common small
+   barcode-sticker size, laid out in a wrapping grid so they print several per page and can
+   be cut apart (or aligned to pre-cut label sheets of the same size). Hidden on screen; the
+   working UI is the product/quantity table above it. */
+.label-sheet { display: none; }
+@media print {
+  .label-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm;
+  }
+  .label-sheet .barcode-label {
+    width: 50mm;
+    height: 25mm;
+    box-sizing: border-box;
+    padding: 1mm 2mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #bbb;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .label-sheet .label-name {
+    font-size: 7pt;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .label-sheet .label-price {
+    font-size: 7pt;
+    font-weight: 600;
+  }
+  .label-sheet svg {
+    width: 100%;
+    max-height: 15mm;
+  }
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+}

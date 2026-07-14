@@ -9,6 +9,7 @@ $navItems = [
     ['href' => '/pages/purchases.php', 'label' => 'Purchases', 'icon' => 'purchases', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/expenses.php', 'label' => 'Expenses', 'icon' => 'expenses', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/products.php', 'label' => 'Products & Inventory', 'icon' => 'products', 'roles' => ['admin', 'manager', 'sales']],
+    ['href' => '/pages/barcode_print.php', 'label' => 'Barcode Printing', 'icon' => 'scan', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/customers.php', 'label' => 'Customers', 'icon' => 'customers', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/suppliers.php', 'label' => 'Suppliers', 'icon' => 'suppliers', 'roles' => ['admin', 'manager', 'sales']],
     ['href' => '/pages/reports.php', 'label' => 'Reports', 'icon' => 'reports', 'roles' => ['admin', 'manager']],
